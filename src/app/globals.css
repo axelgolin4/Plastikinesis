@@ -129,3 +129,23 @@ dd {
     animation-duration: 1ms !important;
   }
 }
+
+/* Visor de la galería: entra con un fundido corto; la foto, con un leve acercamiento */
+.galeria-visor[open] {
+  animation: visor-entra 180ms var(--ease-out-strong);
+}
+.galeria-visor[open]::backdrop {
+  animation: visor-entra 180ms var(--ease-out-strong);
+}
+.galeria-foto {
+  animation: foto-entra 220ms var(--ease-out-strong);
+}
+@keyframes visor-entra {
+  from { opacity: 0; }
+}
+@keyframes foto-entra {
+  from { opacity: 0; transform: scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .galeria-visor[open], .galeria-visor[open]::backdrop, .galeria-foto { animation: none; }
+}

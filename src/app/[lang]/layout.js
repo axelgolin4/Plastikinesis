@@ -38,7 +38,7 @@ export default async function RootLayout({ children, params }) {
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>
       <body className="flex min-h-full flex-col bg-fondo font-sans text-texto">
-        <Navbar lang={lang} ui={c.ui} servicios={c.servicios.map(({ slug, titulo }) => ({ slug, titulo }))} />
+        <Navbar lang={lang} ui={c.ui} capacidades={c.capacidades.map(({ slug, titulo }) => ({ slug, titulo }))} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} c={c} />
         <FloatingButtons ui={c.ui} />

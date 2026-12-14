@@ -18,6 +18,12 @@ export const whatsappLink = (mensaje) =>
 // Ruta con el prefijo de idioma: ruta("en", "/servicios") → "/en/servicios".
 export const ruta = (lang, path = "/") => `/${lang}${path === "/" ? "" : path}`;
 
+// Fotos de Unsplash (licencia libre, uso comercial permitido), servidas desde su CDN.
+const unsplash = (id) => `https://images.unsplash.com/photo-${id}`;
+
+// Fotos de piezas fabricadas por Plastikinesis (convertidas de las originales en /fotos/Piezas).
+const pieza = (n) => `/fotos/galeria/pieza-${String(n).padStart(2, "0")}.jpg`;
+
 // Fotos e íconos compartidos por servicio e industria (no dependen del idioma).
 const fotosServicio = {
   "ingenieria-inversa": "/fotos/piezas-polimero.jpg",
@@ -25,7 +31,7 @@ const fotosServicio = {
   "fixtures-poka-yoke": "/fotos/planta-supervision.jpg",
   "componentes-rigidos-y-flexibles": "/fotos/piezas-blancas.jpg",
   "poliuretano-colado": "/fotos/piezas-polimero.jpg",
-  "maquinado-cnc": "/fotos/maquinado.jpg",
+  "materiales-compuestos": unsplash("1758563920442-280b4e7afe7a"),
   "diseno-de-moldes": "/fotos/robotica.jpg",
 };
 
@@ -38,21 +44,82 @@ const fotosIndustria = {
   oem: "/fotos/piezas-polimero.jpg",
 };
 
+// Fotos de cada capacidad: portada, mosaico de piezas (la primera es la grande) e industrias.
+const fotosCapacidad = {
+  "flexibles-y-cauchos": {
+    portada: unsplash("1699466622736-36c7b7893745"),
+    piezas: [
+      unsplash("1699466622736-36c7b7893745"),
+      pieza(5),
+      unsplash("1766651897083-62a5379b3d7d"),
+      unsplash("1789470699542-e8718654811e"),
+      unsplash("1759790475932-ac8c04b17727"),
+    ],
+    industrias: {
+      automotriz: unsplash("1654616111851-5394318e3279"),
+      agro: unsplash("1790858987537-3b36381a989d"),
+      alimentos: unsplash("1551884170-09fb70a3a2ed"),
+      construccion: unsplash("1580901369227-308f6f40bdeb"),
+      manufactura: unsplash("1684695747561-9372850cf165"),
+      bombeo: unsplash("1700318092011-6e4666e94ab5"),
+    },
+  },
+  "plasticos-rigidos": {
+    portada: pieza(3),
+    piezas: [pieza(3), pieza(9), pieza(2), pieza(6), pieza(11)],
+    industrias: {
+      alimentos: unsplash("1779517935494-2fa87fd7178c"),
+      empaque: unsplash("1795625090854-461f24a66710"),
+      agro: unsplash("1511537190424-bbbab87ac5eb"),
+      oem: "/fotos/robotica.jpg",
+      automotriz: unsplash("1752774581629-464238ee6996"),
+      metalmecanica: "/fotos/maquinado.jpg",
+    },
+  },
+  "materiales-compuestos": {
+    portada: unsplash("1758563920442-280b4e7afe7a"),
+    piezas: [
+      unsplash("1758563920442-280b4e7afe7a"),
+      unsplash("1776963638301-513cbd37eadd"),
+      unsplash("1767385894915-c19eed45cbed"),
+      unsplash("1473968512647-3e447244af8f"),
+      unsplash("1532298229144-0ec0c57515c7"),
+    ],
+    industrias: {
+      marina: unsplash("1552160757-52790c6f4faf"),
+      competicion: unsplash("1542550546-88afdd84b64f"),
+      drones: unsplash("1473968512647-3e447244af8f"),
+      deportes: unsplash("1480480565647-1c4385c7c0bf"),
+      energia: unsplash("1619697101606-7c092a8e6281"),
+      planta: "/fotos/planta-supervision.jpg",
+    },
+  },
+};
+
 const es = {
   lang: "es",
   meta: {
     titulo: "Plastikinesis | Ingeniería y fabricación de componentes técnicos a medida",
     plantilla: "%s | Plastikinesis",
     descripcion:
-      "Ingeniería inversa, repuestos, fixtures Poka-Yoke, piezas de poliuretano colado, maquinado CNC y moldes en Guatemala. De una pieza a miles de unidades.",
+      "Ingeniería inversa, repuestos, fixtures Poka-Yoke, piezas de poliuretano colado, plásticos rígidos y materiales compuestos en Guatemala. De una pieza a miles de unidades.",
   },
   ui: {
     nav: [
       { href: "/", label: "Inicio" },
       { href: "/nosotros", label: "Nosotros" },
-      { href: "/servicios", label: "Servicios" },
+      { href: "/capacidades", label: "Capacidades" },
+      { href: "/galeria", label: "Galería" },
       { href: "/contacto", label: "Contacto" },
     ],
+    capacidades: "Capacidades",
+    verCapacidad: "Ver capacidad",
+    galeria: "Galería",
+    verGaleria: "Ver galería de piezas",
+    cerrar: "Cerrar",
+    anterior: "Foto anterior",
+    siguiente: "Foto siguiente",
+    ampliar: "Ampliar foto",
     llamar: "Llamar",
     whatsapp: "WhatsApp",
     abrirMenu: "Abrir menú",
@@ -196,12 +263,12 @@ const es = {
       incluye: ["Rodillos y ruedas", "Bujes, empaques y sellos", "Raspadores y amortiguadores", "Acoples y liners"],
     },
     {
-      slug: "maquinado-cnc",
-      titulo: "Maquinado CNC",
-      resumen: "Torneado, fresado, perforado y acabado de piezas de polímero y de moldes.",
+      slug: "materiales-compuestos",
+      titulo: "Componentes de materiales compuestos",
+      resumen: "Piezas ligeras y resistentes en fibra de carbono, kevlar, fibra de vidrio e Innegra.",
       descripcion:
-        "Maquinamos piezas de polímero con herramientas, velocidades y sujeción adecuadas para materiales que se deforman y se calientan. Agregamos agujeros, ranuras y perfiles después del colado, y maquinamos los moldes con los que fabricamos tus piezas.",
-      incluye: ["Torneado y fresado", "Perforado y ranurado", "Acabado de piezas coladas", "Maquinado de moldes"],
+        "Fabricamos componentes con materiales compuestos: una fibra que da la resistencia y una resina que le da forma. Elegimos la fibra según lo que la pieza debe soportar: fibra de carbono para rigidez con poco peso, kevlar para impacto y abrasión, fibra de vidrio para piezas versátiles y económicas, e Innegra para absorber golpes sin quebrarse. También las combinamos en una misma pieza.",
+      incluye: ["Fibra de carbono", "Kevlar (aramida)", "Fibra de vidrio", "Innegra y laminados híbridos"],
     },
     {
       slug: "diseno-de-moldes",
@@ -216,6 +283,140 @@ const es = {
     titulo: "Nuestros servicios",
     subtitulo: "Diseño, ingeniería inversa y fabricación especializada para mantener, reparar y optimizar tu maquinaria.",
     ctaMensaje: "Hola, tengo una pieza y no sé qué servicio necesito. ¿Me pueden orientar?",
+  },
+  capacidadesPagina: {
+    titulo: "Capacidades",
+    subtitulo:
+      "Trabajamos tres familias de materiales. Elegimos la que mejor resuelve tu pieza según lo que debe resistir, cuánto debe pesar y cuántas unidades necesitas.",
+    serviciosTexto: "¿Buscas un servicio en particular, como ingeniería inversa o moldes?",
+    serviciosEnlace: "Ver todos los servicios",
+    materiales: "Materiales",
+  },
+  capacidadDetalle: {
+    ofrecemos: "Lo que ofrecemos",
+    piezas: "Piezas y componentes",
+    piezasIntro: "Algunos ejemplos de lo que fabricamos con estos materiales.",
+    industrias: "Industrias",
+    industriasSub: "Piezas para quien mantiene una planta funcionando",
+    industriasIntro:
+      "Lo que aprendemos con cada pieza lo aplicamos en todas las industrias que atendemos. Toca o pasa el cursor sobre una industria para ver piezas que podemos fabricar para ella.",
+    otras: "Otras capacidades",
+    mensaje: (t) => `Hola, necesito una pieza de ${t.toLowerCase()}. ¿Me pueden dar una propuesta?`,
+    ctaTitulo: "¿Tienes una pieza de este tipo?",
+    ctaTexto: "Compártenos una fotografía, muestra física, plano técnico o modelo CAD y te recomendamos el material.",
+  },
+  capacidades: [
+    {
+      slug: "flexibles-y-cauchos",
+      titulo: "Flexibles y cauchos",
+      resumen: "Piezas de poliuretano, silicona y otros elastómeros que sellan, amortiguan y resisten el desgaste.",
+      intro:
+        "Fabricamos piezas flexibles a la medida de tu aplicación. Colamos poliuretano y otros elastómeros en moldes propios, en la dureza que la pieza necesita, de muy suave a casi rígida. Son las piezas que sellan, amortiguan, arrastran y protegen dentro de tu maquinaria.",
+      materiales: ["Poliuretano colado", "Silicona", "Otros cauchos y elastómeros"],
+      ofrecemos: [
+        { titulo: "Varios elastómeros", texto: "Poliuretano, silicona y otros cauchos, elegidos según la temperatura, los químicos, la abrasión o el contacto con alimentos." },
+        { titulo: "La dureza que necesitas", texto: "De Shore 00 a Shore D: suave para sellar y amortiguar, firme para soportar carga y desgaste." },
+        { titulo: "De una pieza a lotes", texto: "Prototipos, repuestos únicos, lotes cortos y producción en serie con el mismo molde." },
+        { titulo: "Tamaños variados", texto: "Desde piezas que caben en la punta de un dedo hasta rodillos que se cargan con las dos manos." },
+        { titulo: "Colado sobre insertos", texto: "Poliuretano colado sobre núcleos metálicos o plásticos, como rodillos con eje y ruedas con cubo." },
+        { titulo: "Acabado y maquinado", texto: "Rebabeo, rectificado, perforado y ranurado después del colado." },
+      ],
+      piezas: [
+        { titulo: "Sellos y o-rings", texto: "Empaques, o-rings y sellos a medida para bombas, válvulas y tapas." },
+        { titulo: "Bujes y topes", texto: "Bujes y amortiguadores que absorben vibración e impacto." },
+        { titulo: "Fuelles y guardapolvos", texto: "Protecciones flexibles que cubren ejes y articulaciones del polvo y la humedad." },
+        { titulo: "Conductos flexibles", texto: "Tramos, codos y protectores flexibles para aire, agua o polvo." },
+        { titulo: "Juntas con forma", texto: "Juntas y empaques planos con la forma exacta de tu pieza." },
+      ],
+      industrias: [
+        { id: "automotriz", icono: "car", titulo: "Automotriz y transporte", piezas: ["Bujes de suspensión", "Topes", "Empaques", "Fuelles", "Soportes de motor", "Guardapolvos"] },
+        { id: "agro", icono: "wheat", titulo: "Agroindustria", piezas: ["Raspadores", "Rodillos", "Sellos de bomba", "Bujes", "Liners de desgaste", "Acoples"] },
+        { id: "alimentos", icono: "food", titulo: "Alimentos y bebidas", piezas: ["Raspadores", "Empaques sanitarios", "Rodillos", "Guías de banda", "Ventosas", "Sellos"] },
+        { id: "construccion", icono: "hardhat", titulo: "Construcción y minería", piezas: ["Liners de desgaste", "Raspadores de banda", "Amortiguadores", "Sellos", "Topes", "Fuelles"] },
+        { id: "manufactura", icono: "factory", titulo: "Manufactura y empaque", piezas: ["Rodillos de arrastre", "Topes", "Almohadillas", "Ventosas", "Mordazas suaves", "Bandas"] },
+        { id: "bombeo", icono: "droplets", titulo: "Bombeo y motores pequeños", piezas: ["Impulsores", "Empaques", "Soportes antivibración", "Sellos", "Diafragmas", "Acoples"] },
+      ],
+    },
+    {
+      slug: "plasticos-rigidos",
+      titulo: "Plásticos rígidos",
+      resumen: "Engranes, catarinas, guías, bujes y soportes en polímeros técnicos que reemplazan al metal donde conviene.",
+      intro:
+        "Trabajamos polímeros técnicos rígidos para piezas que deben guiar, transmitir movimiento o soportar carga. Pesan menos que el metal, no se oxidan, corren con menos fricción y hacen menos ruido. Todas las piezas de esta página las fabricamos nosotros.",
+      materiales: ["Nylon", "Acetal", "UHMW", "Polipropileno", "ABS y policarbonato", "Resinas de colado"],
+      ofrecemos: [
+        { titulo: "Polímeros técnicos", texto: "Nylon, acetal, UHMW, polipropileno, ABS, policarbonato y resinas, según la carga, la fricción, la temperatura y los químicos." },
+        { titulo: "El proceso adecuado", texto: "Maquinado, impresión 3D o colado en moldes propios: elegimos el más conveniente según la cantidad y la tolerancia." },
+        { titulo: "Ingeniería inversa", texto: "Reproducimos la pieza a partir de la original, aunque esté rota, de una foto con medidas o de un plano." },
+        { titulo: "Mejora del diseño", texto: "Si la pieza fallaba, ajustamos la geometría o el material para que dure más." },
+        { titulo: "De una pieza a lotes", texto: "Desde un repuesto único hasta lotes para mantenimiento o producción." },
+        { titulo: "Lista para montar", texto: "Perforado, roscado, insertos y ajustes finales para que la pieza llegue lista a tu máquina." },
+      ],
+      piezas: [
+        { titulo: "Engranes", texto: "Engranes de polímero que trabajan en silencio y con poca lubricación." },
+        { titulo: "Catarinas y estrellas", texto: "Catarinas para bandas modulares y estrellas de transferencia." },
+        { titulo: "Guías y carriles", texto: "Guías curvas y rectas que conducen producto y cadenas con poca fricción." },
+        { titulo: "Soportes y alojamientos", texto: "Soportes con alojamiento hexagonal, topes y piezas de ensamble." },
+        { titulo: "Insertos y clips", texto: "Insertos, tapones y clips de colores para fijar e identificar." },
+      ],
+      industrias: [
+        { id: "alimentos", icono: "food", titulo: "Alimentos y bebidas", piezas: ["Estrellas de transferencia", "Guías de banda", "Catarinas", "Raspadores", "Bujes", "Tornillos sinfín"] },
+        { id: "empaque", icono: "package", titulo: "Empaque y embotellado", piezas: ["Engranes", "Guías y carriles", "Catarinas", "Topes", "Piezas de cambio de formato", "Bujes"] },
+        { id: "agro", icono: "wheat", titulo: "Agroindustria", piezas: ["Bujes", "Catarinas", "Guías", "Paletas", "Soportes", "Engranes"] },
+        { id: "oem", icono: "cog", titulo: "Fabricantes de equipo (OEM)", piezas: ["Engranes", "Carcasas", "Poleas", "Soportes", "Bujes", "Piezas a medida"] },
+        { id: "automotriz", icono: "car", titulo: "Automotriz y transporte", piezas: ["Clips", "Bujes", "Soportes", "Tapones", "Guías", "Repuestos descontinuados"] },
+        { id: "metalmecanica", icono: "hammer", titulo: "Metalmecánica", piezas: ["Mordazas suaves", "Plantillas", "Fixtures", "Protectores", "Bujes", "Guías"] },
+      ],
+    },
+    {
+      slug: "materiales-compuestos",
+      titulo: "Materiales compuestos",
+      resumen: "Piezas ligeras y muy resistentes en fibra de carbono, kevlar, fibra de vidrio e Innegra.",
+      intro:
+        "Un material compuesto une una fibra, que da la resistencia, con una resina, que le da forma. El resultado son piezas mucho más livianas que el metal, rígidas o resistentes al impacto según la fibra, y que no se oxidan. Diseñamos el laminado, fabricamos el molde y laminamos la pieza a la medida.",
+      materiales: ["Fibra de carbono", "Kevlar", "Fibra de vidrio", "Innegra"],
+      ofrecemos: [
+        { titulo: "Fibra de carbono", texto: "La mayor rigidez con el menor peso: estructuras, brazos, placas y cubiertas." },
+        { titulo: "Kevlar (aramida)", texto: "Resistencia al impacto y a la abrasión para protecciones y piezas que reciben golpes." },
+        { titulo: "Fibra de vidrio", texto: "La opción más versátil y económica: cascos, cubiertas, tanques y carcasas." },
+        { titulo: "Innegra", texto: "Una fibra muy liviana que absorbe impacto; la combinamos con carbono o vidrio para que la pieza no se quiebre." },
+        { titulo: "Laminados híbridos", texto: "Combinamos fibras en una misma pieza para equilibrar peso, rigidez, impacto y costo." },
+        { titulo: "Molde y acabado", texto: "Moldes propios, laminado, recorte, perforado y acabado final." },
+      ],
+      piezas: [
+        { titulo: "Placas y láminas", texto: "Placas de fibra de carbono para soportes, bases y refuerzos." },
+        { titulo: "Laminados a medida", texto: "Laminados de carbono, kevlar o fibras combinadas según la pieza." },
+        { titulo: "Cascos y cubiertas", texto: "Cascos, cubiertas y carcasas de fibra de vidrio." },
+        { titulo: "Drones y robótica", texto: "Brazos, chasis y carcasas livianas para drones y robots." },
+        { titulo: "Tubos y perfiles", texto: "Tubos y perfiles de alta rigidez para estructuras ligeras." },
+      ],
+      industrias: [
+        { id: "marina", icono: "ship", titulo: "Marina y pesca", piezas: ["Cascos", "Cubiertas", "Consolas", "Tapas", "Refuerzos", "Reparaciones"] },
+        { id: "competicion", icono: "car", titulo: "Automotriz y competición", piezas: ["Carenados", "Spoilers", "Paneles", "Protectores", "Ductos de aire", "Piezas de motocross"] },
+        { id: "drones", icono: "drone", titulo: "Drones y robótica", piezas: ["Brazos", "Chasis", "Placas", "Carcasas", "Soportes de cámara", "Protectores"] },
+        { id: "deportes", icono: "bike", titulo: "Deportes y recreación", piezas: ["Kayaks", "Tablas", "Cascos", "Protecciones", "Paletas", "Accesorios"] },
+        { id: "energia", icono: "wind", titulo: "Energía", piezas: ["Cubiertas", "Carcasas", "Tanques", "Bandejas", "Rejillas", "Protecciones"] },
+        { id: "planta", icono: "factory", titulo: "Industria y planta", piezas: ["Guardas de máquina", "Tanques", "Ductos", "Bandejas", "Cubiertas", "Plataformas"] },
+      ],
+    },
+  ],
+  galeriaPagina: {
+    titulo: "Galería de piezas",
+    subtitulo: "Piezas reales que fabricamos en Plastikinesis. Toca una foto para verla en grande.",
+    ctaMensaje: "Hola, vi su galería y necesito una pieza parecida. ¿Me pueden dar una propuesta?",
+    fotos: [
+      "Clips de sujeción",
+      "Guía curva",
+      "Engrane",
+      "Engrane, vista lateral",
+      "Bujes",
+      "Soporte con alojamiento hexagonal",
+      "Soporte con alojamiento hexagonal, vista lateral",
+      "Soporte, vista posterior",
+      "Catarina",
+      "Catarina, vista lateral",
+      "Insertos de colores",
+    ],
   },
   servicioDetalle: {
     incluye: "Qué incluye",
@@ -285,15 +486,24 @@ const en = {
     titulo: "Plastikinesis | Engineering and manufacturing of custom technical components",
     plantilla: "%s | Plastikinesis",
     descripcion:
-      "Reverse engineering, spare parts, Poka-Yoke fixtures, cast polyurethane parts, CNC machining and molds in Guatemala. From one part to thousands of units.",
+      "Reverse engineering, spare parts, Poka-Yoke fixtures, cast polyurethane parts, rigid plastics and composite materials in Guatemala. From one part to thousands of units.",
   },
   ui: {
     nav: [
       { href: "/", label: "Home" },
       { href: "/nosotros", label: "About" },
-      { href: "/servicios", label: "Services" },
+      { href: "/capacidades", label: "Capabilities" },
+      { href: "/galeria", label: "Gallery" },
       { href: "/contacto", label: "Contact" },
     ],
+    capacidades: "Capabilities",
+    verCapacidad: "View capability",
+    galeria: "Gallery",
+    verGaleria: "View parts gallery",
+    cerrar: "Close",
+    anterior: "Previous photo",
+    siguiente: "Next photo",
+    ampliar: "Enlarge photo",
     llamar: "Call",
     whatsapp: "WhatsApp",
     abrirMenu: "Open menu",
@@ -437,12 +647,12 @@ const en = {
       incluye: ["Rollers and wheels", "Bushings, gaskets and seals", "Scrapers and shock absorbers", "Couplings and liners"],
     },
     {
-      slug: "maquinado-cnc",
-      titulo: "CNC machining",
-      resumen: "Turning, milling, drilling and finishing of polymer parts and molds.",
+      slug: "materiales-compuestos",
+      titulo: "Composite material components",
+      resumen: "Light, strong parts in carbon fiber, Kevlar, fiberglass and Innegra.",
       descripcion:
-        "We machine polymer parts with the right tools, speeds and fixturing for materials that deflect and heat up. We add holes, slots and profiles after casting, and we machine the molds we use to make your parts.",
-      incluye: ["Turning and milling", "Drilling and slotting", "Finishing of cast parts", "Mold machining"],
+        "We manufacture components in composite materials: a fiber that provides the strength and a resin that gives it shape. We choose the fiber for what the part must withstand: carbon fiber for stiffness at low weight, Kevlar for impact and abrasion, fiberglass for versatile, affordable parts, and Innegra to absorb impacts without shattering. We can also combine them in a single part.",
+      incluye: ["Carbon fiber", "Kevlar (aramid)", "Fiberglass", "Innegra and hybrid laminates"],
     },
     {
       slug: "diseno-de-moldes",
@@ -457,6 +667,140 @@ const en = {
     titulo: "Our services",
     subtitulo: "Design, reverse engineering and specialized manufacturing to maintain, repair and optimize your machinery.",
     ctaMensaje: "Hi, I have a part and I'm not sure which service I need. Can you help me?",
+  },
+  capacidadesPagina: {
+    titulo: "Capabilities",
+    subtitulo:
+      "We work with three families of materials. We choose the one that best solves your part based on what it must withstand, how much it can weigh and how many units you need.",
+    serviciosTexto: "Looking for a specific service, like reverse engineering or molds?",
+    serviciosEnlace: "View all services",
+    materiales: "Materials",
+  },
+  capacidadDetalle: {
+    ofrecemos: "What we offer",
+    piezas: "Parts and components",
+    piezasIntro: "A few examples of what we make with these materials.",
+    industrias: "Industries",
+    industriasSub: "Parts for the people who keep a plant running",
+    industriasIntro:
+      "What we learn with every part benefits every industry we serve. Tap or hover over an industry to see parts we can make for it.",
+    otras: "Other capabilities",
+    mensaje: (t) => `Hi, I need a ${t.toLowerCase()} part. Can you send me a quote?`,
+    ctaTitulo: "Do you have a part like this?",
+    ctaTexto: "Share a photo, physical sample, technical drawing or CAD model and we'll recommend the material.",
+  },
+  capacidades: [
+    {
+      slug: "flexibles-y-cauchos",
+      titulo: "Flexible and rubber parts",
+      resumen: "Parts in polyurethane, silicone and other elastomers that seal, cushion and resist wear.",
+      intro:
+        "We make flexible parts to fit your application. We cast polyurethane and other elastomers in our own molds, in the hardness the part needs, from very soft to nearly rigid. These are the parts that seal, cushion, drive and protect inside your machinery.",
+      materiales: ["Cast polyurethane", "Silicone", "Other rubbers and elastomers"],
+      ofrecemos: [
+        { titulo: "Several elastomers", texto: "Polyurethane, silicone and other rubbers, chosen for temperature, chemicals, abrasion or food contact." },
+        { titulo: "The hardness you need", texto: "From Shore 00 to Shore D: soft to seal and cushion, firm to carry load and resist wear." },
+        { titulo: "From one part to batches", texto: "Prototypes, single spare parts, short batches and series production from the same mold." },
+        { titulo: "A range of sizes", texto: "From fingertip-sized parts to rollers you carry with both hands." },
+        { titulo: "Cast over inserts", texto: "Polyurethane cast over metal or plastic cores, such as rollers with shafts and wheels with hubs." },
+        { titulo: "Finishing and machining", texto: "Deflashing, grinding, drilling and slotting after casting." },
+      ],
+      piezas: [
+        { titulo: "Seals and O-rings", texto: "Custom gaskets, O-rings and seals for pumps, valves and covers." },
+        { titulo: "Bushings and bumpers", texto: "Bushings and dampers that absorb vibration and impact." },
+        { titulo: "Bellows and dust boots", texto: "Flexible covers that protect shafts and joints from dust and moisture." },
+        { titulo: "Flexible ducts", texto: "Flexible sections, elbows and covers for air, water or dust." },
+        { titulo: "Shaped gaskets", texto: "Flat gaskets and seals cut to the exact shape of your part." },
+      ],
+      industrias: [
+        { id: "automotriz", icono: "car", titulo: "Automotive and transport", piezas: ["Suspension bushings", "Bumpers", "Gaskets", "Bellows", "Engine mounts", "Dust boots"] },
+        { id: "agro", icono: "wheat", titulo: "Agribusiness", piezas: ["Scrapers", "Rollers", "Pump seals", "Bushings", "Wear liners", "Couplings"] },
+        { id: "alimentos", icono: "food", titulo: "Food and beverage", piezas: ["Scrapers", "Sanitary gaskets", "Rollers", "Belt guides", "Suction cups", "Seals"] },
+        { id: "construccion", icono: "hardhat", titulo: "Construction and mining", piezas: ["Wear liners", "Belt scrapers", "Shock absorbers", "Seals", "Bumpers", "Bellows"] },
+        { id: "manufactura", icono: "factory", titulo: "Manufacturing and packaging", piezas: ["Drive rollers", "Bumpers", "Pads", "Suction cups", "Soft jaws", "Belts"] },
+        { id: "bombeo", icono: "droplets", titulo: "Pumps and small engines", piezas: ["Impellers", "Gaskets", "Anti-vibration mounts", "Seals", "Diaphragms", "Couplings"] },
+      ],
+    },
+    {
+      slug: "plasticos-rigidos",
+      titulo: "Rigid plastics",
+      resumen: "Gears, sprockets, guides, bushings and holders in technical polymers that replace metal where it makes sense.",
+      intro:
+        "We work with rigid technical polymers for parts that guide, transmit motion or carry load. They weigh less than metal, don't rust, run with less friction and make less noise. We made every part on this page.",
+      materiales: ["Nylon", "Acetal", "UHMW", "Polypropylene", "ABS and polycarbonate", "Casting resins"],
+      ofrecemos: [
+        { titulo: "Technical polymers", texto: "Nylon, acetal, UHMW, polypropylene, ABS, polycarbonate and resins, chosen for load, friction, temperature and chemicals." },
+        { titulo: "The right process", texto: "Machining, 3D printing or casting in our own molds: we pick the best fit for the quantity and tolerance." },
+        { titulo: "Reverse engineering", texto: "We reproduce the part from the original, even if it's broken, from a photo with measurements or from a drawing." },
+        { titulo: "Better design", texto: "If the part kept failing, we adjust its geometry or material so it lasts longer." },
+        { titulo: "From one part to batches", texto: "From a single spare part to batches for maintenance or production." },
+        { titulo: "Ready to install", texto: "Drilling, tapping, inserts and final fitting so the part arrives ready for your machine." },
+      ],
+      piezas: [
+        { titulo: "Gears", texto: "Polymer gears that run quietly with little lubrication." },
+        { titulo: "Sprockets and star wheels", texto: "Sprockets for modular belts and transfer star wheels." },
+        { titulo: "Guides and rails", texto: "Curved and straight guides that carry product and chains with low friction." },
+        { titulo: "Holders and housings", texto: "Holders with hex sockets, stops and assembly parts." },
+        { titulo: "Inserts and clips", texto: "Color-coded inserts, plugs and clips to fasten and identify." },
+      ],
+      industrias: [
+        { id: "alimentos", icono: "food", titulo: "Food and beverage", piezas: ["Transfer star wheels", "Belt guides", "Sprockets", "Scrapers", "Bushings", "Screw conveyors"] },
+        { id: "empaque", icono: "package", titulo: "Packaging and bottling", piezas: ["Gears", "Guides and rails", "Sprockets", "Stops", "Changeover parts", "Bushings"] },
+        { id: "agro", icono: "wheat", titulo: "Agribusiness", piezas: ["Bushings", "Sprockets", "Guides", "Paddles", "Mounts", "Gears"] },
+        { id: "oem", icono: "cog", titulo: "Equipment manufacturers (OEM)", piezas: ["Gears", "Housings", "Pulleys", "Mounts", "Bushings", "Custom parts"] },
+        { id: "automotriz", icono: "car", titulo: "Automotive and transport", piezas: ["Clips", "Bushings", "Mounts", "Plugs", "Guides", "Discontinued spare parts"] },
+        { id: "metalmecanica", icono: "hammer", titulo: "Metalworking", piezas: ["Soft jaws", "Jigs", "Fixtures", "Protectors", "Bushings", "Guides"] },
+      ],
+    },
+    {
+      slug: "materiales-compuestos",
+      titulo: "Composite materials",
+      resumen: "Very light, very strong parts in carbon fiber, Kevlar, fiberglass and Innegra.",
+      intro:
+        "A composite joins a fiber, which provides the strength, with a resin, which gives it shape. The result is parts much lighter than metal, stiff or impact-resistant depending on the fiber, that don't rust. We design the laminate, build the mold and lay up the part to fit.",
+      materiales: ["Carbon fiber", "Kevlar", "Fiberglass", "Innegra"],
+      ofrecemos: [
+        { titulo: "Carbon fiber", texto: "The highest stiffness at the lowest weight: frames, arms, plates and covers." },
+        { titulo: "Kevlar (aramid)", texto: "Impact and abrasion resistance for guards and parts that take hits." },
+        { titulo: "Fiberglass", texto: "The most versatile, affordable option: hulls, covers, tanks and housings." },
+        { titulo: "Innegra", texto: "A very light fiber that absorbs impact; we combine it with carbon or glass so the part doesn't shatter." },
+        { titulo: "Hybrid laminates", texto: "We combine fibers in one part to balance weight, stiffness, impact and cost." },
+        { titulo: "Mold and finishing", texto: "Our own molds, lay-up, trimming, drilling and final finishing." },
+      ],
+      piezas: [
+        { titulo: "Plates and sheets", texto: "Carbon fiber plates for mounts, bases and reinforcements." },
+        { titulo: "Custom laminates", texto: "Carbon, Kevlar or hybrid laminates designed for the part." },
+        { titulo: "Hulls and covers", texto: "Fiberglass hulls, covers and housings." },
+        { titulo: "Drones and robotics", texto: "Lightweight arms, frames and housings for drones and robots." },
+        { titulo: "Tubes and profiles", texto: "High-stiffness tubes and profiles for lightweight structures." },
+      ],
+      industrias: [
+        { id: "marina", icono: "ship", titulo: "Marine and fishing", piezas: ["Hulls", "Decks", "Consoles", "Hatches", "Reinforcements", "Repairs"] },
+        { id: "competicion", icono: "car", titulo: "Automotive and racing", piezas: ["Fairings", "Spoilers", "Panels", "Guards", "Air ducts", "Motocross parts"] },
+        { id: "drones", icono: "drone", titulo: "Drones and robotics", piezas: ["Arms", "Frames", "Plates", "Housings", "Camera mounts", "Guards"] },
+        { id: "deportes", icono: "bike", titulo: "Sports and recreation", piezas: ["Kayaks", "Boards", "Helmets", "Protective gear", "Paddles", "Accessories"] },
+        { id: "energia", icono: "wind", titulo: "Energy", piezas: ["Covers", "Housings", "Tanks", "Trays", "Grates", "Guards"] },
+        { id: "planta", icono: "factory", titulo: "Industry and plant", piezas: ["Machine guards", "Tanks", "Ducts", "Trays", "Covers", "Platforms"] },
+      ],
+    },
+  ],
+  galeriaPagina: {
+    titulo: "Parts gallery",
+    subtitulo: "Real parts we make at Plastikinesis. Tap a photo to see it larger.",
+    ctaMensaje: "Hi, I saw your gallery and I need a similar part. Can you send me a quote?",
+    fotos: [
+      "Holding clips",
+      "Curved guide",
+      "Gear",
+      "Gear, side view",
+      "Bushings",
+      "Holder with hex socket",
+      "Holder with hex socket, side view",
+      "Holder, back view",
+      "Sprocket",
+      "Sprocket, side view",
+      "Color-coded inserts",
+    ],
   },
   servicioDetalle: {
     incluye: "What's included",
@@ -528,5 +872,15 @@ export function getContent(lang) {
     ...c,
     servicios: c.servicios.map((s) => ({ ...s, foto: fotosServicio[s.slug] })),
     industrias: c.industrias.map((i) => ({ ...i, foto: fotosIndustria[i.id] })),
+    capacidades: c.capacidades.map((cap) => {
+      const f = fotosCapacidad[cap.slug];
+      return {
+        ...cap,
+        foto: f.portada,
+        piezas: cap.piezas.map((p, i) => ({ ...p, foto: f.piezas[i] })),
+        industrias: cap.industrias.map((ind) => ({ ...ind, foto: f.industrias[ind.id] })),
+      };
+    }),
+    galeria: c.galeriaPagina.fotos.map((alt, i) => ({ src: pieza(i + 1), alt })),
   };
 }

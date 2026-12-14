@@ -2,27 +2,45 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Factory, Hammer, Mountain, Package, Truck, UtensilsCrossed } from "lucide-react";
+import {
+  Bike, Car, Cog, Droplets, Drone, Factory, Hammer, HardHat, Mountain, Package, Ship, Truck, UtensilsCrossed, Wheat, Wind,
+} from "lucide-react";
 import { getContent } from "@/data/content";
 
+// Íconos por clave: las industrias del inicio usan su id; las de cada capacidad, su campo "icono".
 const iconos = {
   alimentos: UtensilsCrossed,
+  food: UtensilsCrossed,
   empaque: Package,
+  package: Package,
   metalmecanica: Hammer,
+  hammer: Hammer,
   mineria: Mountain,
   automotriz: Truck,
+  car: Car,
   oem: Factory,
+  factory: Factory,
+  cog: Cog,
+  wheat: Wheat,
+  hardhat: HardHat,
+  droplets: Droplets,
+  ship: Ship,
+  drone: Drone,
+  bike: Bike,
+  wind: Wind,
 };
 
 // Mosaico de industrias: cada foto muestra la industria y, al pasar el cursor o tocarla, las piezas que se pueden pedir.
-export default function IndustriasMosaico({ lang }) {
-  const { industrias, industriasBloque } = getContent(lang);
+// Sin "items" muestra las industrias generales del inicio.
+export default function IndustriasMosaico({ lang, items }) {
+  const c = getContent(lang);
+  const industrias = items ?? c.industrias;
   const [abierta, setAbierta] = useState(null);
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {industrias.map((ind) => {
-        const Icon = iconos[ind.id] ?? Factory;
+        const Icon = iconos[ind.icono] ?? iconos[ind.id] ?? Factory;
         const estaAbierta = abierta === ind.id;
         return (
           <li key={ind.id}>
@@ -62,7 +80,7 @@ export default function IndustriasMosaico({ lang }) {
                   ))}
                 </span>
               </span>
-              <span className="sr-only">{industriasBloque.tocar}</span>
+              <span className="sr-only">{c.industriasBloque.tocar}</span>
             </button>
           </li>
         );

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Images, MessageCircle } from "lucide-react";
 import CtaBanner from "@/components/CtaBanner";
 import IndustriasMosaico from "@/components/IndustriasMosaico";
 import PiecePicker from "@/components/PiecePicker";
@@ -43,6 +43,13 @@ export default async function Home({ params }) {
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
               />
+              {/* Acceso a la galería de piezas reales */}
+              <Link
+                href={ruta(lang, "/galeria")}
+                className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-petroleo shadow-[0_12px_24px_-10px_rgba(25,27,39,0.6)] transition-[background-color,transform] duration-150 ease-out hover:bg-grisaceo active:scale-[0.97] sm:bottom-5 sm:right-5 sm:px-5"
+              >
+                <Images size={18} aria-hidden="true" /> {ui.verGaleria}
+              </Link>
             </div>
             {home.pastillas.map((p, i) => (
               <span

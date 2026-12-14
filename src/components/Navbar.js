@@ -9,7 +9,7 @@ import LangToggle from "./LangToggle";
 import ThemeToggle from "./ThemeToggle";
 import { ruta, telLink, whatsappLink } from "@/data/content";
 
-export default function Navbar({ lang, ui, servicios }) {
+export default function Navbar({ lang, ui, capacidades }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -36,17 +36,17 @@ export default function Navbar({ lang, ui, servicios }) {
                 }`}
               >
                 {label}
-                {href === "/servicios" && (
+                {href === "/capacidades" && (
                   <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" />
                 )}
               </Link>
-              {href === "/servicios" && (
-                <div className="invisible absolute left-1/2 top-full w-80 -translate-x-1/2 -translate-y-1 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-150 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              {href === "/capacidades" && (
+                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 -translate-y-1 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-150 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <ul className="rounded-2xl bg-tarjeta p-2 shadow-[0_20px_40px_-16px_rgba(25,27,39,0.35)] ring-1 ring-borde">
-                    {servicios.map((s) => (
+                    {capacidades.map((s) => (
                       <li key={s.slug}>
                         <Link
-                          href={ruta(lang, `/servicios/${s.slug}`)}
+                          href={ruta(lang, `/capacidades/${s.slug}`)}
                           className="block rounded-xl px-3 py-2 text-sm text-texto-2 transition-colors duration-100 hover:bg-superficie hover:text-enlace"
                         >
                           {s.titulo}
@@ -103,6 +103,21 @@ export default function Navbar({ lang, ui, servicios }) {
                 >
                   {label}
                 </Link>
+                {href === "/capacidades" && (
+                  <ul className="border-b border-borde py-1">
+                    {capacidades.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          href={ruta(lang, `/capacidades/${s.slug}`)}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-11 items-center pl-4 text-texto-2"
+                        >
+                          {s.titulo}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

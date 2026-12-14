@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Boxes, Crosshair, Drill, FlaskConical, Layers, ScanLine, Wrench } from "lucide-react";
+import { ArrowRight, Boxes, Crosshair, FlaskConical, Hexagon, Layers, ScanLine, Wrench } from "lucide-react";
 import { ruta } from "@/data/content";
 
 export const iconos = {
@@ -8,7 +8,7 @@ export const iconos = {
   "fixtures-poka-yoke": Crosshair,
   "componentes-rigidos-y-flexibles": Layers,
   "poliuretano-colado": FlaskConical,
-  "maquinado-cnc": Drill,
+  "materiales-compuestos": Hexagon,
   "diseno-de-moldes": Boxes,
 };
 
