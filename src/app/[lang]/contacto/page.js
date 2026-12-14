@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
 import { contacto, getContent, telLink, whatsappLink } from "@/data/content";
@@ -14,7 +14,6 @@ export default async function ContactoPage({ params }) {
   const p = c.contactoPagina;
 
   const datos = [
-    { icon: User, titulo: p.datos.contacto, valor: contacto.responsable },
     { icon: MessageCircle, titulo: p.datos.whatsapp, valor: `+502 ${contacto.telefono}`, href: whatsappLink(c.ui.mensajeBase), externo: true },
     { icon: Phone, titulo: p.datos.telefono, valor: `+502 ${contacto.telefono}`, href: telLink() },
     { icon: Mail, titulo: p.datos.correo, valor: contacto.correo, href: `mailto:${contacto.correo}` },

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  Bike, Car, Cog, Droplets, Drone, Factory, Hammer, HardHat, Mountain, Package, Ship, Truck, UtensilsCrossed, Wheat, Wind,
+  Bike, Car, Cog, Droplets, Drone, Factory, Hammer, HardHat, Mountain, Package, Ship, Stethoscope, Truck, UtensilsCrossed, Wheat, Wind,
 } from "lucide-react";
 import { getContent } from "@/data/content";
 
@@ -14,6 +14,7 @@ const iconos = {
   empaque: Package,
   package: Package,
   metalmecanica: Hammer,
+  medica: Stethoscope,
   hammer: Hammer,
   mineria: Mountain,
   automotriz: Truck,

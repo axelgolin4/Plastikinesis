@@ -5,7 +5,6 @@ export const hasLocale = (lang) => locales.includes(lang);
 
 export const contacto = {
   nombre: "Plastikinesis",
-  responsable: "Jorge Castillo",
   telefono: "5544-7261",
   whatsapp: "50255447261",
   correo: "Plastikinesis@gmail.com",
@@ -23,6 +22,15 @@ const unsplash = (id) => `https://images.unsplash.com/photo-${id}`;
 
 // Fotos de piezas fabricadas por Plastikinesis (convertidas de las originales en /fotos/Piezas).
 const pieza = (n) => `/fotos/galeria/pieza-${String(n).padStart(2, "0")}.jpg`;
+const fotoGaleria = (nombre) => `/fotos/galeria/${nombre}.jpg`;
+
+// Orden de la galería; los textos de cada foto están en galeriaPagina.fotos, en el mismo orden.
+const fotosGaleria = [
+  fotoGaleria("plastic-shell"),
+  fotoGaleria("rubber-seals"),
+  fotoGaleria("urethane-roller"),
+  ...Array.from({ length: 11 }, (_, i) => pieza(i + 1)),
+];
 
 // Fotos e íconos compartidos por servicio e industria (no dependen del idioma).
 const fotosServicio = {
@@ -38,7 +46,7 @@ const fotosServicio = {
 const fotosIndustria = {
   alimentos: "/fotos/piezas-blancas.jpg",
   empaque: "/fotos/robotica.jpg",
-  metalmecanica: "/fotos/maquinado.jpg",
+  medica: unsplash("1516549655169-df83a0774514"),
   mineria: "/fotos/planta-supervision.jpg",
   automotriz: "/fotos/componentes-mecanicos.jpg",
   oem: "/fotos/piezas-polimero.jpg",
@@ -47,12 +55,12 @@ const fotosIndustria = {
 // Fotos de cada capacidad: portada, mosaico de piezas (la primera es la grande) e industrias.
 const fotosCapacidad = {
   "flexibles-y-cauchos": {
-    portada: unsplash("1699466622736-36c7b7893745"),
+    portada: fotoGaleria("rubber-seals"),
     piezas: [
-      unsplash("1699466622736-36c7b7893745"),
+      fotoGaleria("rubber-seals"),
       pieza(5),
       unsplash("1766651897083-62a5379b3d7d"),
-      unsplash("1789470699542-e8718654811e"),
+      fotoGaleria("urethane-roller"),
       unsplash("1759790475932-ac8c04b17727"),
     ],
     industrias: {
@@ -66,14 +74,14 @@ const fotosCapacidad = {
   },
   "plasticos-rigidos": {
     portada: pieza(3),
-    piezas: [pieza(3), pieza(9), pieza(2), pieza(6), pieza(11)],
+    piezas: [pieza(3), pieza(9), pieza(2), pieza(6), fotoGaleria("plastic-shell")],
     industrias: {
       alimentos: unsplash("1779517935494-2fa87fd7178c"),
       empaque: unsplash("1795625090854-461f24a66710"),
       agro: unsplash("1511537190424-bbbab87ac5eb"),
       oem: "/fotos/robotica.jpg",
       automotriz: unsplash("1752774581629-464238ee6996"),
-      metalmecanica: "/fotos/maquinado.jpg",
+      medica: unsplash("1516549655169-df83a0774514"),
     },
   },
   "materiales-compuestos": {
@@ -207,10 +215,10 @@ const es = {
   industrias: [
     { id: "alimentos", titulo: "Alimentos y bebidas", piezas: ["Raspadores", "Guías de banda", "Rodillos", "Empaques y sellos", "Estrellas de transferencia", "Bujes"] },
     { id: "empaque", titulo: "Empaque y automatización", piezas: ["Rodillos de arrastre", "Topes y amortiguadores", "Guías y carriles", "Poleas", "Fixtures de ensamble"] },
-    { id: "metalmecanica", titulo: "Metalmecánica", piezas: ["Almohadillas para troquel", "Pads de prensa", "Mordazas suaves", "Bujes", "Protectores de piezas"] },
+    { id: "medica", titulo: "Industria médica", piezas: ["Carcasas de equipo", "Soportes", "Tapas y cubiertas", "Perillas y botones", "Empaques y sellos"] },
     { id: "mineria", titulo: "Minería y agroindustria", piezas: ["Liners de desgaste", "Raspadores", "Rodillos", "Sellos", "Bujes y soportes"] },
     { id: "automotriz", titulo: "Automotriz y transporte", piezas: ["Bujes de suspensión", "Topes y amortiguadores", "Soportes", "Empaques", "Acoples"] },
-    { id: "oem", titulo: "Fabricantes de equipo (OEM)", piezas: ["Ruedas y rodillos", "Acoples flexibles", "Engranes de polímero", "Carcasas", "Componentes a medida"] },
+    { id: "oem", titulo: "Piezas con especificaciones de fabricante (OEM)", piezas: ["Ruedas y rodillos", "Acoples flexibles", "Engranes de polímero", "Carcasas", "Componentes a medida"] },
   ],
   catalogo: {
     titulo: "Piezas que puedes mandar a hacer",
@@ -322,10 +330,10 @@ const es = {
         { titulo: "Acabado y maquinado", texto: "Rebabeo, rectificado, perforado y ranurado después del colado." },
       ],
       piezas: [
-        { titulo: "Sellos y o-rings", texto: "Empaques, o-rings y sellos a medida para bombas, válvulas y tapas." },
+        { titulo: "Sellos y empaques", texto: "Empaques, o-rings y sellos de caucho a medida para bombas, válvulas y tapas." },
         { titulo: "Bujes y topes", texto: "Bujes y amortiguadores que absorben vibración e impacto." },
         { titulo: "Fuelles y guardapolvos", texto: "Protecciones flexibles que cubren ejes y articulaciones del polvo y la humedad." },
-        { titulo: "Conductos flexibles", texto: "Tramos, codos y protectores flexibles para aire, agua o polvo." },
+        { titulo: "Rodillos de poliuretano", texto: "Rodillos y ruedas con banda de poliuretano colada sobre su núcleo y rodamiento." },
         { titulo: "Juntas con forma", texto: "Juntas y empaques planos con la forma exacta de tu pieza." },
       ],
       industrias: [
@@ -357,15 +365,15 @@ const es = {
         { titulo: "Catarinas y estrellas", texto: "Catarinas para bandas modulares y estrellas de transferencia." },
         { titulo: "Guías y carriles", texto: "Guías curvas y rectas que conducen producto y cadenas con poca fricción." },
         { titulo: "Soportes y alojamientos", texto: "Soportes con alojamiento hexagonal, topes y piezas de ensamble." },
-        { titulo: "Insertos y clips", texto: "Insertos, tapones y clips de colores para fijar e identificar." },
+        { titulo: "Carcasas plásticas", texto: "Carcasas y cubiertas con perforaciones y alojamientos a la medida del equipo." },
       ],
       industrias: [
         { id: "alimentos", icono: "food", titulo: "Alimentos y bebidas", piezas: ["Estrellas de transferencia", "Guías de banda", "Catarinas", "Raspadores", "Bujes", "Tornillos sinfín"] },
         { id: "empaque", icono: "package", titulo: "Empaque y embotellado", piezas: ["Engranes", "Guías y carriles", "Catarinas", "Topes", "Piezas de cambio de formato", "Bujes"] },
         { id: "agro", icono: "wheat", titulo: "Agroindustria", piezas: ["Bujes", "Catarinas", "Guías", "Paletas", "Soportes", "Engranes"] },
-        { id: "oem", icono: "cog", titulo: "Fabricantes de equipo (OEM)", piezas: ["Engranes", "Carcasas", "Poleas", "Soportes", "Bujes", "Piezas a medida"] },
+        { id: "oem", icono: "cog", titulo: "Piezas con especificaciones de fabricante (OEM)", piezas: ["Engranes", "Carcasas", "Poleas", "Soportes", "Bujes", "Piezas a medida"] },
         { id: "automotriz", icono: "car", titulo: "Automotriz y transporte", piezas: ["Clips", "Bujes", "Soportes", "Tapones", "Guías", "Repuestos descontinuados"] },
-        { id: "metalmecanica", icono: "hammer", titulo: "Metalmecánica", piezas: ["Mordazas suaves", "Plantillas", "Fixtures", "Protectores", "Bujes", "Guías"] },
+        { id: "medica", icono: "medica", titulo: "Industria médica", piezas: ["Carcasas de equipo", "Soportes", "Tapas y cubiertas", "Guías", "Bujes", "Piezas a medida"] },
       ],
     },
     {
@@ -405,6 +413,9 @@ const es = {
     subtitulo: "Piezas reales que fabricamos en Plastikinesis. Toca una foto para verla en grande.",
     ctaMensaje: "Hola, vi su galería y necesito una pieza parecida. ¿Me pueden dar una propuesta?",
     fotos: [
+      "Carcasa plástica",
+      "Sellos y empaques de caucho",
+      "Rodillo de poliuretano",
       "Clips de sujeción",
       "Guía curva",
       "Engrane",
@@ -591,10 +602,10 @@ const en = {
   industrias: [
     { id: "alimentos", titulo: "Food and beverage", piezas: ["Scrapers", "Belt guides", "Rollers", "Gaskets and seals", "Transfer star wheels", "Bushings"] },
     { id: "empaque", titulo: "Packaging and automation", piezas: ["Drive rollers", "Bumpers and stops", "Guides and rails", "Pulleys", "Assembly fixtures"] },
-    { id: "metalmecanica", titulo: "Metalworking", piezas: ["Die pads", "Press pads", "Soft jaws", "Bushings", "Part protectors"] },
+    { id: "medica", titulo: "Medical industry", piezas: ["Equipment housings", "Mounts", "Covers and lids", "Knobs and buttons", "Gaskets and seals"] },
     { id: "mineria", titulo: "Mining and agribusiness", piezas: ["Wear liners", "Scrapers", "Rollers", "Seals", "Bushings and mounts"] },
     { id: "automotriz", titulo: "Automotive and transport", piezas: ["Suspension bushings", "Bumpers and shock absorbers", "Mounts", "Gaskets", "Couplings"] },
-    { id: "oem", titulo: "Equipment manufacturers (OEM)", piezas: ["Wheels and rollers", "Flexible couplings", "Polymer gears", "Housings", "Custom components"] },
+    { id: "oem", titulo: "Parts to manufacturer specifications (OEM)", piezas: ["Wheels and rollers", "Flexible couplings", "Polymer gears", "Housings", "Custom components"] },
   ],
   catalogo: {
     titulo: "Parts you can have made",
@@ -706,10 +717,10 @@ const en = {
         { titulo: "Finishing and machining", texto: "Deflashing, grinding, drilling and slotting after casting." },
       ],
       piezas: [
-        { titulo: "Seals and O-rings", texto: "Custom gaskets, O-rings and seals for pumps, valves and covers." },
+        { titulo: "Seals and gaskets", texto: "Custom rubber gaskets, O-rings and seals for pumps, valves and covers." },
         { titulo: "Bushings and bumpers", texto: "Bushings and dampers that absorb vibration and impact." },
         { titulo: "Bellows and dust boots", texto: "Flexible covers that protect shafts and joints from dust and moisture." },
-        { titulo: "Flexible ducts", texto: "Flexible sections, elbows and covers for air, water or dust." },
+        { titulo: "Urethane rollers", texto: "Rollers and wheels with a polyurethane tread cast over their core and bearing." },
         { titulo: "Shaped gaskets", texto: "Flat gaskets and seals cut to the exact shape of your part." },
       ],
       industrias: [
@@ -741,15 +752,15 @@ const en = {
         { titulo: "Sprockets and star wheels", texto: "Sprockets for modular belts and transfer star wheels." },
         { titulo: "Guides and rails", texto: "Curved and straight guides that carry product and chains with low friction." },
         { titulo: "Holders and housings", texto: "Holders with hex sockets, stops and assembly parts." },
-        { titulo: "Inserts and clips", texto: "Color-coded inserts, plugs and clips to fasten and identify." },
+        { titulo: "Plastic shells", texto: "Shells and covers with holes and pockets made to fit the equipment." },
       ],
       industrias: [
         { id: "alimentos", icono: "food", titulo: "Food and beverage", piezas: ["Transfer star wheels", "Belt guides", "Sprockets", "Scrapers", "Bushings", "Screw conveyors"] },
         { id: "empaque", icono: "package", titulo: "Packaging and bottling", piezas: ["Gears", "Guides and rails", "Sprockets", "Stops", "Changeover parts", "Bushings"] },
         { id: "agro", icono: "wheat", titulo: "Agribusiness", piezas: ["Bushings", "Sprockets", "Guides", "Paddles", "Mounts", "Gears"] },
-        { id: "oem", icono: "cog", titulo: "Equipment manufacturers (OEM)", piezas: ["Gears", "Housings", "Pulleys", "Mounts", "Bushings", "Custom parts"] },
+        { id: "oem", icono: "cog", titulo: "Parts to manufacturer specifications (OEM)", piezas: ["Gears", "Housings", "Pulleys", "Mounts", "Bushings", "Custom parts"] },
         { id: "automotriz", icono: "car", titulo: "Automotive and transport", piezas: ["Clips", "Bushings", "Mounts", "Plugs", "Guides", "Discontinued spare parts"] },
-        { id: "metalmecanica", icono: "hammer", titulo: "Metalworking", piezas: ["Soft jaws", "Jigs", "Fixtures", "Protectors", "Bushings", "Guides"] },
+        { id: "medica", icono: "medica", titulo: "Medical industry", piezas: ["Equipment housings", "Mounts", "Covers and lids", "Guides", "Bushings", "Custom parts"] },
       ],
     },
     {
@@ -789,6 +800,9 @@ const en = {
     subtitulo: "Real parts we make at Plastikinesis. Tap a photo to see it larger.",
     ctaMensaje: "Hi, I saw your gallery and I need a similar part. Can you send me a quote?",
     fotos: [
+      "Plastic shell",
+      "Rubber seals and gaskets",
+      "Urethane roller",
       "Holding clips",
       "Curved guide",
       "Gear",
@@ -881,6 +895,6 @@ export function getContent(lang) {
         industrias: cap.industrias.map((ind) => ({ ...ind, foto: f.industrias[ind.id] })),
       };
     }),
-    galeria: c.galeriaPagina.fotos.map((alt, i) => ({ src: pieza(i + 1), alt })),
+    galeria: c.galeriaPagina.fotos.map((alt, i) => ({ src: fotosGaleria[i], alt })),
   };
 }

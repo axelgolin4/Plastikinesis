@@ -43,7 +43,6 @@ export default function Footer({ lang, c }) {
         <div>
           <h3 className="font-display font-semibold text-white">{ui.contacto}</h3>
           <ul className="mt-4 space-y-3 text-sm">
-            <li className="text-white">{contacto.responsable}</li>
             <li>
               <a href={whatsappLink(ui.mensajeBase)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
                 <MessageCircle size={17} className="text-naranja" /> {ui.whatsapp} +502 {contacto.telefono}
